@@ -258,7 +258,7 @@ const trees = (id, title, meta, alt, groups, color, marks, { pitch = ROW, gap = 
 const lines1 = trees(
   'encoders-siglip2',
   'From SigLIP 2',
-  'patch 16 · three checkpoints, five encoders',
+  'patch 16 · three checkpoints, six encoders',
   'Three SigLIP 2 checkpoints with 16-pixel patches and the encoders trained from them, each drawn layer by layer. From So400m: Ovis2.5-9B, ' +
     'whose weights are at 0.987 of the start and changed mostly in the last layer; Qwen3-VL-8B at 0.85, and from it Qwen3.8-27B at 0.80, both ' +
     'changed most in the last third; Hy4-flash at 0.92. From Large: Qwen3-VL-2B at 0.96. From giant: Hy4 at 0.74, changed in all of its 40 layers.',
