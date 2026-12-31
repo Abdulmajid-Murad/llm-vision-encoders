@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-vision-encoders"
+version = "1.0.0"
+description = "Code behind a blog post that takes the vision encoders out of multimodal language models and tests them on vision tasks."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Abdulmajid Murad" }]
+requires-python = ">=3.12"
+# Versions the post used are in requirements.lock. The first package brings torch, transformers, timm, OpenCV and the rest.
+dependencies = [
+    "what-vision-models-see @ git+https://github.com/Abdulmajid-Murad/what-vision-models-see@v1.1.0",
+]
+
+[project.urls]
+"Post" = "https://amurad.com/blog/can-we-use-an-llms-vision-encoder/"
+
+[project.entry-points."vfm.encoders"]
+llmenc = "llmenc.registry:encoders"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+llmenc = ["data/*.json"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = ["lab", "out"]
+
+[tool.ruff.lint]
+# Errors only: undefined names, unused imports, syntax. The code is not reformatted.
+select = ["E9", "F"]
